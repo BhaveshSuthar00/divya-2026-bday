@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CONTENT } from "@/data/content";
 
 function formatTime(t) {
   if (!Number.isFinite(t)) return "0:00";
   return `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 }
 
-export default function MusicPlayer({ audioRef, visible }) {
+export default function MusicPlayer({ audioRef, visible, tracks, trackIndex, reached, onSelect }) {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -77,6 +76,17 @@ export default function MusicPlayer({ audioRef, visible }) {
     }
   };
 
+  const skipBy = (sec) => {
+    const aud = audioRef.current;
+    if (!aud || !duration) return;
+    const t = Math.min(Math.max(aud.currentTime + sec, 0), duration);
+    aud.currentTime = t;
+    setCurrentTime(t);
+  };
+
+  const hasPrev = trackIndex > 0;
+  const hasNext = trackIndex < Math.min(reached, tracks.length - 1);
+
   const stopAudio = () => {
     const aud = audioRef.current;
     if (!aud) return;
@@ -140,7 +150,7 @@ export default function MusicPlayer({ audioRef, visible }) {
         aria-label="Music player"
       >
         <div className="pt" id="ptitle">
-          {CONTENT.songTitle}
+          {tracks[trackIndex]?.title}
         </div>
         <input
           type="range"
@@ -158,7 +168,17 @@ export default function MusicPlayer({ audioRef, visible }) {
           <span id="tcur">{formatTime(currentTime)}</span>
           <span id="tdur">{formatTime(duration)}</span>
         </div>
-        <div className="pc">
+        <div className="pc tr">
+          <button
+            aria-label="Previous song"
+            disabled={!hasPrev}
+            onClick={() => onSelect(trackIndex - 1)}
+          >
+            ⏮
+          </button>
+          <button aria-label="Back 10 seconds" onClick={() => skipBy(-10)}>
+            −10
+          </button>
           <button
             id="pp"
             aria-label={playing ? "Pause" : "Play"}
@@ -166,6 +186,18 @@ export default function MusicPlayer({ audioRef, visible }) {
           >
             {playing ? "❚❚" : "▶"}
           </button>
+          <button aria-label="Forward 10 seconds" onClick={() => skipBy(10)}>
+            +10
+          </button>
+          <button
+            aria-label="Next song"
+            disabled={!hasNext}
+            onClick={() => onSelect(trackIndex + 1)}
+          >
+            ⏭
+          </button>
+        </div>
+        <div className="pc">
           <button id="ps" aria-label="Stop" onClick={stopAudio}>
             ■
           </button>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CONTENT } from "@/data/content";
 import { burst } from "@/utils/effects";
 
-export default function IntroEnvelope({ onEnvelopeOpen, onContinue }) {
+export default function IntroEnvelope({ onContinue }) {
   const [opened, setOpened] = useState(false);
   const [showLetter, setShowLetter] = useState(false);
   const [typedText, setTypedText] = useState("");
@@ -58,7 +58,6 @@ export default function IntroEnvelope({ onEnvelopeOpen, onContinue }) {
       const r = envRef.current.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + r.height / 2, 24);
     }
-    onEnvelopeOpen();
     delayRef.current = setTimeout(startTyping, 1800);
   };
 

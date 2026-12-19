@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTENT } from "@/data/content";
 import { burst, spawnCelebration } from "@/utils/effects";
+import WeddingGallery from "./WeddingGallery";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -26,10 +27,11 @@ function computeCounters() {
   };
 }
 
-export default function FinaleSection() {
+export default function FinaleSection({ onBlow, onWeddingOpen }) {
   const [wished, setWished] = useState(false);
   const [counters, setCounters] = useState(null);
   const [eggCount, setEggCount] = useState(0);
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
   const sectionRef = useRef(null);
   const afterRef = useRef(null);
@@ -71,12 +73,18 @@ export default function FinaleSection() {
   }, [wished]);
 
   const handleBlowCandles = () => {
+    onBlow?.();
     setWished(true);
     setCounters(computeCounters());
     spawnCelebration(38);
     requestAnimationFrame(() => {
       afterRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
+  };
+
+  const openGallery = () => {
+    onWeddingOpen?.();
+    setGalleryOpen(true);
   };
 
   const handleEggTap = (e) => {
@@ -148,9 +156,15 @@ export default function FinaleSection() {
                 </div>
               ))}
             </div>
+
+            <button className="btn" id="wed" onClick={openGallery}>
+              {CONTENT.weddingButtonLabel}
+            </button>
           </>
         )}
       </div>
+
+      <WeddingGallery open={galleryOpen} onClose={() => setGalleryOpen(false)} />
 
       <div className="egg-wrap">
         <button

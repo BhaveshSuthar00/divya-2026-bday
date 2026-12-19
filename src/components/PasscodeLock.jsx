@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CONTENT } from "@/data/content";
 import { burst } from "@/utils/effects";
 
-export default function PasscodeLock({ onUnlock }) {
+export default function PasscodeLock({ onUnlock, onCorrect }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [shaking, setShaking] = useState(false);
@@ -17,6 +17,7 @@ export default function PasscodeLock({ onUnlock }) {
     if (nextCode === target) {
       setError("");
       setUnlocked(true);
+      onCorrect?.();
       burst(window.innerWidth / 2, window.innerHeight / 2, 24);
       setTimeout(() => {
         onUnlock();

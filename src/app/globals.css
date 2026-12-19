@@ -940,6 +940,10 @@ dialog .btn {
   animation-delay: 0.6s;
 }
 
+#after.on > #wed {
+  animation-delay: 0.9s;
+}
+
 .num {
   display: flex;
   justify-content: center;
@@ -1306,6 +1310,22 @@ body:not(.lock) .hero p {
   background: #f5c45133;
 }
 
+.pc.tr {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pc.tr button {
+  width: 40px;
+  height: 40px;
+  font-size: 0.85rem;
+}
+
+.pc button:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 .pc #vol {
   flex: 1;
   min-width: 0;
@@ -1340,4 +1360,213 @@ body:not(.lock) .hero p {
     translate: none !important;
     scale: 1 !important;
   }
+}
+
+
+/* ===== wedding files gallery ===== */
+#wed {
+  margin: 6px 0 0;
+  padding: 14px 34px;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, #f5c45122, #f2b3c222);
+  box-shadow: 0 0 22px #f5c45122;
+}
+
+.wg {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: calc(56px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 15% 10%, #3d1229 0%, #240917 50%, #1a0610 100%);
+  animation: wgin 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  overflow: hidden;
+}
+
+@keyframes wgin {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wg-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #240917d9;
+  border: 1px solid #f5c45177;
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.wg-head {
+  text-align: center;
+  animation: rise 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wg-ring {
+  display: inline-block;
+  font-size: 1.6rem;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.wg-head h2 {
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.wg-head p {
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.wg-stage {
+  position: relative;
+  width: min(86vw, 380px);
+  aspect-ratio: 3 / 4;
+  max-height: 58vh;
+  animation: rise 1s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wg-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 10px 10px 46px;
+  background: var(--ink);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 18px 44px #000a, 0 0 36px #f5c45122;
+  opacity: 0;
+  transform: translateX(40px) rotate(4deg) scale(0.92);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.wg-slide.on {
+  opacity: 1;
+  transform: rotate(-1.5deg);
+  pointer-events: auto;
+}
+
+.wg-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.wg-slide.on img {
+  animation: kenburns 6s ease-out both;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.wg-slide figcaption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  text-align: center;
+  font: italic 600 1.15rem/1.2 var(--serif);
+  color: #3b1522;
+}
+
+.wg-slide.on figcaption {
+  animation: rise 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wg-nav {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: #240917d9;
+  border: 1px solid #f5c45177;
+  color: var(--gold);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.wg-nav.prev {
+  left: -14px;
+}
+
+.wg-nav.next {
+  right: -14px;
+}
+
+.wg-dots {
+  display: flex;
+  gap: 8px;
+  animation: rise 1s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wg-dots button {
+  width: 26px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+
+.wg-dots button::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: #f5c45133;
+}
+
+.wg-dots i {
+  grid-area: 1 / 1;
+  justify-self: start;
+  height: 4px;
+  width: 0;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+.wg-dots .on i {
+  animation: wgfill 4.8s linear forwards;
+}
+
+@keyframes wgfill {
+  to {
+    width: 100%;
+  }
+}
+
+.wg-empty {
+  color: var(--blush);
+  font: italic 500 1.3rem var(--serif);
+  text-align: center;
 }

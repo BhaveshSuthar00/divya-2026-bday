@@ -1,17 +1,22 @@
 /* ========= EDIT EVERYTHING HERE ========= */
 export const CONTENT = {
   her: "Divya My Love",
-  herShort: "Kuchu Puchu",
+  herShort: "Kuchu Puchu ❤️",
   him: "Bhavesh",
-  birthdayLabel: "20 December 2004",
-  passcode: "2004", // 20 Dec (DDMM) — change to any 4-digit code you like
-  passcodeHint: "Hint: Your special day (DD:Y__Y)",
-  song: "/song.mp3", // put your mp3 inside public/song.mp3
-  songTitle: "Our song",
+  birthdayLabel: "",
+  passcode: "201221", // 20 Dec (DDMM) — change to any 4-digit code you like
+  passcodeHint: "Hint: It's your whatsapp code...",
+  // Playlist order = order they unlock:
+  //  1) after the PIN is correct  2) when the main page opens  3) when "Blow out the candles" is clicked
+  songs: [
+    { src: "/song.mp3", title: "Our Song" },
+    { src: "/song2.mp3", title: "Our Song" }, // put your mp3 in public/song2.mp3
+    { src: "/song3.mp3", title: "Our Song" }, // put your mp3 in public/song3.mp3
+  ],
   firstMeet: "2025-07-03", // date of the first meeting at her home
   wedding: "2027-11-13T10:00:00", // wedding date & time
   // letter: "Happy Birthday, Divya,\n\nMy true love, on this special day I wanted to give you something you can cherish forever. The best way I could think of was to make something you can open and smile at whenever you want. So I made you this small site.\n\nDon't get me wrong, this site is a love letter in the digital world. If we were born centuries ago, I would still have sent you a proper letter and hoped it would reach you on time.\n\nBefore you, I was a mess. I was everywhere, and still I was nowhere. You changed me in so many ways, and you brought out the best in me.\n\nI love you, Divya, my cutie little piece of pie. You are my world, my universe, my everything.\n\nI want you to know this: we will fight, we will argue, and I will annoy the hell out of you at times. But I will be there for you through and through, till the day I die. That's the promise I'm making to you.\n\nI hope you have a lovely day. Once again, Happy Birthday.\n\nFrom your kuchupuchu,\nBhavesh",
-  letter: "Happy Birthday, Divya 🎂❤️,\n\nMy true love, on this special day I wanted to give you something you can cherish forever. The best way I could think of was to make something you can open and smile at whenever you want. So I made you this small site 🎁\n\nDon't get me wrong, this site is a love letter in the digital world 💌 If we were born centuries ago, I would still have sent you a proper letter and hoped it would reach you on time.\n\nBefore you, I was a mess. I was everywhere, and still I was nowhere. You changed me in so many ways, and you brought out the best in me ✨\n\nI love you, Divya, my cutie little piece of pie 🥧💕 You are my world, my universe, my everything 🌍🌌\n\nI want you to know this: we will fight, we will argue, and I will annoy the hell out of you at times 😅 But I will be there for you through and through, till the day I die. That's the promise I'm making to you 🤞💍\n\nI hope you have a lovely day 🥳 Once again, Happy Birthday 🎉\n\nFrom your kuchupuchu 😘,\nBhavesh",
+  letter: "Happy Birthday, Divya 🎂❤️,\n\nMy true love, on this special day I wanted to give you something you can cherish forever. The best way I could think of was to make something you can open and smile at whenever you want. So I made you this small site 🎁\n\nDon't get me wrong, this site is a love letter in the digital world 💌 If we were born centuries ago, I would still have sent you a proper letter and hoped it would reach you on time.\n\nBefore you, I was a mess. I was everywhere, and still I was nowhere. You changed me in so many ways, and you brought out the best in me ✨\n\nI love you, Divya, my cutie little piece of pie 🥧💕 You are my world, my universe, my everything 🌍🌌\n\nI want you to know this: we will fight, we will argue, and I will annoy the hell out of you at times 😅 But I will be there for you through and through, till the day I die. That's the promise I'm making to you 🤞💍\n\nI hope you have a lovely day 🥳 Once again, Happy Birthday 🎉\n\nFrom your Kuchu Puchu 😘,\nBhavesh",
   chapters: [
   {
     when: "Our first date",
@@ -180,6 +185,17 @@ export const CONTENT = {
     buttonLabel: "Blow out the candles 🎂",
     wishMessage: "May every wish you just made come true, Divya. Happy Birthday! ✨",
   },
+  weddingButtonLabel: "Wedding files 💍",
+  weddingTitle: "Our Wedding Files",
+  weddingSubtitle: "A little peek at our forever",
+  // put 4–5 photos in public/images/ with these names (missing ones are skipped automatically)
+  weddingPhotos: [
+    ["/images/wedding-1.jpeg", "💍"],
+    ["/images/wedding-2.jpeg", "❤️"],
+    ["/images/wedding-3.jpeg", "✨"],
+    ["/images/wedding-4.jpeg", "🥂"],
+    ["/images/wedding-5.jpeg", "Here's to our forever 💕"],
+  ],
   secret:
     "If you're reading this, you found the tiny heart at the very bottom.\n\nThat's one of my favorite things about you, Divya — you notice the small details.\n\nHappy Birthday, my love. Here's my promise: I'll keep finding little ways to make you smile, every year.",
   eggTaps: 5,
