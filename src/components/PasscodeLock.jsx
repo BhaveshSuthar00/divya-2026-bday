@@ -10,7 +10,7 @@ export default function PasscodeLock({ onUnlock, onCorrect }) {
   const [shaking, setShaking] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
 
-  const target = String(CONTENT.passcode || "2012");
+  const target = String(CONTENT.passcode || "002165");
   const maxLen = target.length;
 
   const submitCode = (nextCode) => {

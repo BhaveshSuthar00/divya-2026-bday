@@ -4,8 +4,8 @@ export const CONTENT = {
   herShort: "Kuchu Puchu ❤️",
   him: "Bhavesh",
   birthdayLabel: "",
-  passcode: "201221", // 20 Dec (DDMM) — change to any 4-digit code you like
-  passcodeHint: "Hint: It's your whatsapp code...",
+  passcode: process.env.NEXT_PUBLIC_PASSCODE, // 20 Dec (DDMM) — change to any 4-digit code you like
+  passcodeHint: "Hint: Special Numbers...",
   // Playlist order = order they unlock:
   //  1) after the PIN is correct  2) when the main page opens  3) when "Blow out the candles" is clicked
   songs: [
